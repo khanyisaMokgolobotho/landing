@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garankuwa Career Tech Expo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060e;
+    --purple: #7c3aed;
+    --cyan: #06b6d4;
+    --gold: #f59e0b;
+    --pink: #ec4899;
+    --red: #dc2626;
+    --white: #ffffff;
+    --text-muted: rgba(255,255,255,0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* PARTICLE CANVAS */
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* GRADIENT BLOBS */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+    animation: blob-drift 15s ease-in-out infinite;
+  }
+  .blob-1 { width: 600px; height: 600px; background: rgba(124,58,237,0.25); top: -200px; left: -100px; }
+  .blob-2 { width: 500px; height: 500px; background: rgba(6,182,212,0.2); top: 30%; right: -150px; animation-delay: -5s; animation-direction: reverse; }
+  .blob-3 { width: 400px; height: 400px; background: rgba(245,158,11,0.15); bottom: -100px; left: 30%; animation-delay: -10s; }
+  @keyframes blob-drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-30px) scale(1.05); }
+    66% { transform: translate(-20px,20px) scale(0.95); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5%;
+    background: rgba(6,6,14,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-center {
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .nav-chip {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+  .nav-chip.purple { border-color: rgba(124,58,237,0.5); color: #a78bfa; }
+  .nav-chip.red { border-color: rgba(220,38,38,0.5); color: #f87171; }
+  @media (max-width: 600px) { .nav-center { display: none; } }
+
+  .nav-btn {
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-btn:hover { opacity: 0.85; transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 7rem 5% 5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a78bfa;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #a78bfa; animation: blink 1.5s ease infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .hero-org-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+    opacity: 0;
+  }
+  .org-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    border-radius: 6px;
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .org-badge.gold-b { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: var(--gold); }
+  .org-badge.red-b { background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.3); color: #f87171; }
+  .org-badge.cyan-b { background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3); color: var(--cyan); }
+
+  .hero-main-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+    opacity: 0;
+  }
+  .hero-main-text .line-1 { color: white; display: block; }
+  .hero-main-text .line-2 {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-main-text .line-3 { color: rgba(255,255,255,0.3); display: block; }
+
+  .hero-date-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 2.5rem;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+    opacity: 0;
+  }
+  .date-pill {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .date-pill .icon { font-size: 1rem; }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+    opacity: 0;
+  }
+  .btn-grad {
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-grad::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.3s;
+  }
+  .btn-grad:hover::after { background: rgba(255,255,255,0.1); }
+  .btn-grad:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(124,58,237,0.4); }
+
+  .btn-outline-w {
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline-w:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  /* FLOATING CARDS ROW */
+  .float-cards {
+    position: relative; z-index: 2;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 0 5% 2rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .float-cards::-webkit-scrollbar { display: none; }
+  .float-card {
+    flex-shrink: 0;
+    width: 220px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .float-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .float-card.c1::before { background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+  .float-card.c2::before { background: linear-gradient(90deg, var(--gold), var(--pink)); }
+  .float-card.c3::before { background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+  .float-card.c4::before { background: linear-gradient(90deg, var(--pink), var(--gold)); }
+  .float-card.c5::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .float-card.c6::before { background: linear-gradient(90deg, var(--gold), var(--cyan)); }
+  .float-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.2); }
+  .fc-emoji { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .fc-t { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .fc-d { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* SECTION */
+  .g-section {
+    position: relative; z-index: 2;
+    padding: 5rem 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .g-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+  .g-label::before { content: '//'; color: var(--purple); }
+
+  .g-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .g-heading span { color: var(--gold); }
+
+  .g-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* ORG CARDS */
+  .org-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 600px) { .org-cards { grid-template-columns: 1fr; } }
+
+  .org-card {
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid;
+    transition: transform 0.3s;
+  }
+  .org-card:hover { transform: translateY(-4px); }
+  .org-card.expo {
+    background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+    border-color: rgba(245,158,11,0.3);
+  }
+  .org-card.gkss {
+    background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(220,38,38,0.05));
+    border-color: rgba(220,38,38,0.3);
+  }
+  .oc-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .oc-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .oc-icon.gold-i { background: rgba(245,158,11,0.2); }
+  .oc-icon.red-i { background: rgba(220,38,38,0.2); }
+  .oc-name { font-weight: 700; font-size: 1rem; }
+  .oc-role { font-size: 0.75rem; color: var(--text-muted); }
+  .oc-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* SPONSORS */
+  .sponsors-z {
+    position: relative; z-index: 2;
+    padding: 4rem 5%;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .sponsors-z-inner { max-width: 1100px; margin: 0 auto; }
+  .sz-title {
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+  .sz-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .sz-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    min-width: 160px;
+    transition: all 0.3s;
+  }
+  .sz-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+  .sz-card.featured { border-width: 1px; }
+  .sz-card.gold-c { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.06); }
+  .sz-card.red-c { border-color: rgba(220,38,38,0.3); background: rgba(220,38,38,0.06); }
+  .sz-card.cyan-c { border-color: rgba(6,182,212,0.3); background: rgba(6,182,212,0.06); }
+  .sz-n { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em; }
+  .sz-n.gold { color: var(--gold); }
+  .sz-n.red { color: #f87171; }
+  .sz-n.cyan { color: var(--cyan); }
+  .sz-r { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.3rem; }
+  .sz-placeholder { font-size: 0.75rem; color: rgba(255,255,255,0.15); font-style: italic; }
+
+  /* REGISTER CTA */
+  .register-section {
+    position: relative; z-index: 2;
+    padding: 8rem 5%;
+    text-align: center;
+    overflow: hidden;
+  }
+  .register-glow {
+    position: absolute;
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .register-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .register-section h2 .g1 {
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .register-section p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .btn-big-grad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 50%, var(--gold) 100%);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1.2rem 3rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .btn-big-grad:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 60px rgba(124,58,237,0.4); }
+
+  footer {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  footer .gold { color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-grad, .btn-outline-w { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="nav-brand">GTechExpo</div>
+  <div class="nav-center">
+    <span class="nav-chip purple">Garankuwa</span>
+    <span class="nav-chip red">GKSS–SMU</span>
+  </div>
+  <a href="#register" class="nav-btn">Register Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="dot"></div>
+    Live Event — 26 March 2026
+  </div>
+
+  <div class="hero-org-badges">
+    <div class="org-badge gold-b">🌟 Garankuwa Career Tech Expo</div>
+    <div class="org-badge red-b">⚡ GKSS–SMU</div>
+    <div class="org-badge cyan-b">🤖 GeeKulcha</div>
+  </div>
+
+  <div class="hero-main-text">
+    <span class="line-1">THE FUTURE</span>
+    <span class="line-2">IS HERE</span>
+    <span class="line-3">GARANKUWA 2026</span>
+  </div>
+
+  <div class="hero-date-strip">
+    <div class="date-pill"><span class="icon">📅</span>26 March 2026</div>
+    <div class="date-pill"><span class="icon">📍</span>Garankuwa</div>
+    <div class="date-pill"><span class="icon">🎟️</span>Free Entry</div>
+    <div class="date-pill"><span class="icon">👥</span>500+ Students</div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#register" class="btn-grad">🚀 Register for Free</a>
+    <a href="#about" class="btn-outline-w">Learn More</a>
+  </div>
+</section>
+
+<!-- FLOAT CARDS -->
+<div class="float-cards">
+  <div class="float-card c1">
+    <div class="fc-emoji">🤖</div>
+    <div class="fc-t">Build an AI App</div>
+    <div class="fc-d">Code and deploy your first AI-powered project in a live workshop.</div>
+  </div>
+  <div class="float-card c2">
+    <div class="fc-emoji">🥽</div>
+    <div class="fc-t">VR / AR Experience</div>
+    <div class="fc-d">Step into immersive technologies shaping tomorrow's world.</div>
+  </div>
+  <div class="float-card c3">
+    <div class="fc-emoji">🏆</div>
+    <div class="fc-t">Hackathon Challenge</div>
+    <div class="fc-d">Compete live, win prizes, and showcase your innovation.</div>
+  </div>
+  <div class="float-card c4">
+    <div class="fc-emoji">🤝</div>
+    <div class="fc-t">Industry Connect</div>
+    <div class="fc-d">Meet professionals and companies actively recruiting youth talent.</div>
+  </div>
+  <div class="float-card c5">
+    <div class="fc-emoji">💡</div>
+    <div class="fc-t">Career Pathways</div>
+    <div class="fc-d">Discover your future in AI, data, design, and entrepreneurship.</div>
+  </div>
+  <div class="float-card c6">
+    <div class="fc-emoji">📱</div>
+    <div class="fc-t">Live Tech Demos</div>
+    <div class="fc-d">See and touch the latest technology from leading companies.</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="g-section">
+    <div class="g-label">About the event</div>
+    <h2 class="g-heading">One Day.<br><span>Infinite</span> Possibilities.</h2>
+    <p class="g-body">The Garankuwa Career Tech Expo is a first-of-its-kind event bringing the future of technology to students in the Garankuwa community. Organised by the GeeKulcha Student Society at SMU, this free event is your gateway to understanding — and entering — the world of tech careers.</p>
+
+    <div class="org-cards">
+      <div class="org-card expo">
+        <div class="oc-top">
+          <div class="oc-icon gold-i">🌟</div>
+          <div>
+            <div class="oc-name">Garankuwa Career Tech Expo</div>
+            <div class="oc-role">Host Organisation</div>
+          </div>
+        </div>
+        <div class="oc-desc">A platform dedicated to connecting students in Garankuwa with real-world technology experiences, career opportunities, and industry mentors.</div>
+      </div>
+      <div class="org-card gkss">
+        <div class="oc-top">
+          <div class="oc-icon red-i">⚡</div>
+          <div>
+            <div class="oc-name">GKSS–SMU</div>
+            <div class="oc-role">Organising Body · GeeKulcha Student Society</div>
+          </div>
+        </div>
+        <div class="oc-desc">Student volunteers from SMU's GeeKulcha chapter, inspired by the AI Driven Innovation Hackathon, bringing world-class tech culture to the next generation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPONSORS -->
+<div class="sponsors-z">
+  <div class="sponsors-z-inner">
+    <div class="sz-title">— Partners & Sponsors —</div>
+    <div class="sz-grid">
+      <div class="sz-card gold-c featured">
+        <div class="sz-n gold">GARANKUWA</div>
+        <div class="sz-r">Career Tech Expo · Host</div>
+      </div>
+      <div class="sz-card red-c featured">
+        <div class="sz-n red">GKSS–SMU</div>
+        <div class="sz-r">GeeKulcha Student Society · Organiser</div>
+      </div>
+      <div class="sz-card cyan-c featured">
+        <div class="sz-n cyan">GEEKULCHA</div>
+        <div class="sz-r">Technology Partner</div>
+      </div>
+      <div class="sz-card">
+        <div class="sz-placeholder">[ YOUR LOGO ]</div>
+        <div class="sz-r">Gold Sponsor</div>
+      </div>
+      <div class="sz-card">
+        <div class="sz-placeholder">[ YOUR LOGO ]</div>
+        <div class="sz-r">Silver Sponsor</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER CTA -->
+<section id="register" class="register-section">
+  <div class="register-glow"></div>
+  <h2>Ready to<br><span class="g1">Change</span><br>Your Future?</h2>
+  <p>Free entry. All students welcome. 26 March 2026, Garankuwa.</p>
+  <a href="#" class="btn-big-grad">🚀 Register Now — It's Free</a>
+</section>
+
+<footer>
+  <span>© 2026 Garankuwa Career Tech Expo · Organised by <span class="gold">GKSS–SMU</span></span>
+  <span>26 March 2026 · Garankuwa</span>
+</footer>
+
+<script>
+// Particle system
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const colors = ['rgba(124,58,237,', 'rgba(6,182,212,', 'rgba(245,158,11,', 'rgba(236,72,153,'];
+const particles = Array.from({length: 60}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 0.5,
+  vx: (Math.random() - 0.5) * 0.4,
+  vy: (Math.random() - 0.5) * 0.4,
+  color: colors[Math.floor(Math.random() * colors.length)],
+  alpha: Math.random() * 0.4 + 0.1
+}));
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.fill();
+  });
+  // Draw lines between close particles
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(124,58,237,${0.08 * (1 - dist/120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
